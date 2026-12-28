@@ -30,7 +30,7 @@
 #include "embedded_autoload.h"
 
 /* Install the bundled unified autoloader (with Payload Manager NG embedded)
- * under /data so the cached ElNino page can pass elfldr a local file:/ URI
+ * under /data so the cached GOLDEN page can pass elfldr a local file:/ URI
  * and never needs raw.githubusercontent.com at handoff time. */
 static int write_embedded_autoload(void) {
     static const char dir[] = "/data/golden";

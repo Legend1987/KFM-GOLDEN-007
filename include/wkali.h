@@ -13,7 +13,7 @@
  * homebrew HTTP servers (must match the deeplink in assets/param.json.template) */
 #define WKALI_PORT 18183
 
-/* Title ID of the installed homescreen app ("ElNino Autoloader") */
+/* Title ID of the installed homescreen app ("GOLDEN") */
 #define WKAL_TITLE_ID "GLDN00001"
 
 /* Process identity - used to kill stale installer instances on startup */

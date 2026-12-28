@@ -1,4 +1,4 @@
-// Supported PS5 firmware versions for ElNino.
+// Supported PS5 firmware versions for GOLDEN.
 //
 // Edit this list to add or remove firmwares. Each entry must be the
 // dotted version string exactly as detected from the console user-agent
