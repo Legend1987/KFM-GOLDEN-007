@@ -1,4 +1,4 @@
-name: Build ElNino Autoloader
+name: Build GOLDEN Autoloader
 
 on:
   push:
@@ -33,8 +33,8 @@ jobs:
             exit 1
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "tag=elnino-v$VERSION" >> "$GITHUB_OUTPUT"
-          echo "Detected version $VERSION (tag elnino-v$VERSION)"
+          echo "tag=golden-v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Detected version $VERSION (tag golden-v$VERSION)"
 
       - name: Run local tests
         run: make test
@@ -65,7 +65,7 @@ jobs:
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: eymenhuda-elninoautoloader
+          name: golden-autoloader
           path: installer.elf
           retention-days: 30
 
@@ -81,12 +81,12 @@ jobs:
             echo "Release $TAG already exists; bump WKAL_VERSION to publish a new release."
             exit 0
           fi
-          cp installer.elf eymenhuda-elninoautoloader.elf
+          cp installer.elf golden-autoloader.elf
           {
             printf 'Offline ElNino WebKit autoloader installer for PS5 firmware 14.00-14.42.\n\n'
             python3 tools/release_notes.py "$VERSION"
           } > release-notes.md
           gh release create "$TAG" \
-            --title "ElNino eymenhuda's Fork v$VERSION" \
+            --title "GOLDEN v$VERSION" \
             --notes-file release-notes.md \
-            eymenhuda-elninoautoloader.elf
+            golden-autoloader.elf
