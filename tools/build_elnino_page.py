@@ -101,9 +101,9 @@ def main():
             count += 1
             total += os.path.getsize(full)
 
-    print(f"Staged ElNino autoloader page into {output_dir}")
+    print(f"Staged GOLDEN autoloader page into {output_dir}")
     print(f"  files: {count} ({total} bytes)")
-    print(f"  title: ElNino Autoloader {version}")
+    print(f"  title: GOLDEN Autoloader {version}")
     return 0
 
 

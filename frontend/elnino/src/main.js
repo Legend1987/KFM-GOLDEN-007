@@ -97,7 +97,7 @@ async function main() {
   if (!fw_supported) {
     const list =
       typeof SUPPORTED_FIRMWARES !== 'undefined' ? SUPPORTED_FIRMWARES.join(', ') : '(none)';
-    logger.info(`Firmware ${FW_VERSION} is not supported by ElNino.`);
+    logger.info(`Firmware ${FW_VERSION} is not supported.`);
     logger.info(`Supported firmwares: ${list}.`);
     set_status('Unsupported firmware');
     return;
@@ -217,13 +217,13 @@ async function main() {
     // The installer writes the bundled unified autoloader (with Payload
     // Manager v0.6.6 embedded) to internal storage, so handoff is fully offline.
     // elfldr's ?uri= endpoint accepts file:/ paths.
-    const defaultUrl = 'file:/data/elnino_autoloader/autoload.elf';
+    const defaultUrl = 'file:/data/golden/autoload.elf';
     const payloadUrl = params.get('autoload') || defaultUrl;
     const dest = 'http://127.0.0.1:9021/?uri=' + encodeURIComponent(payloadUrl);
     logger.info('');
-    logger.info('=== Jailbreak complete - starting autoloader payload now ===');
+    logger.info('=== Jailbreak complete — starting GOLDEN payload now ===');
     logger.info(`via elfldr: ${dest}`);
-    set_status('Starting autoloader...');
+    set_status('Starting GOLDEN...');
     const go = () => { try { window.location.href = dest; } catch (e) {} };
     // The offline app page is served from AppCache, where polling
     // 127.0.0.1:9021 can fail until its 5 s timeout and delay the handoff.
@@ -273,7 +273,7 @@ function show_success() {
     const el = document.getElementById('success-banner');
     if (el) {
       el.textContent =
-        'Jailbreak complete! ElNino rode the wave all the way in - your PS5 is yours now. Go have some fun.';
+        'Jailbreak complete! GOLDEN is active — your PS5 is yours now.';
       el.hidden = false;
     }
     set_status('Jailbroken');

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Embed payloads/autoload.elf into the installer as a raw-DEFLATE blob.
 
-The installer writes the ELF to /data/elnino_autoloader/autoload.elf so the
-cached ElNino page can hand it to elfldr with a local file:/ URI, with no
+The installer writes the ELF to /data/golden/autoload.elf so the
+cached GOLDEN page can hand it to elfldr with a local file:/ URI, with no
 internet access required after installation.
 """
 

@@ -37,7 +37,7 @@ atomic_int install_completed = 0;
  * visible to the main loop. */
 atomic_int webkit_data_cleared = 0;
 
-/* ElNino supports PS5 14.00 through 14.42. Read the firmware from the
+/* GOLDEN supports PS5 14.00 through 14.42. Read the firmware from the
  * User-Agent, or a ?fw= argument for desktop testing. */
 static int firmware_supported(struct MHD_Connection *conn) {
     const char *ua = MHD_lookup_connection_value(conn, MHD_HEADER_KIND, "User-Agent");
